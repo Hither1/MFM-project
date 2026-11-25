@@ -8,11 +8,11 @@
   "steps": 35999
  },
  {
-  "name": "gpt6_noprim_diamond",
-  "title": "Diamond, GPT-6-Astra, no built-in skills (10/10 milestones)",
+  "name": "gpt6_norecall_diamond",
+  "title": "Diamond, GPT-6-Astra, no built-in skills, no recall block (10/10 milestones)",
   "task": "mine_diamond_from_scratch",
   "model": "gpt-6-astra",
-  "episodes": 1025,
+  "episodes": 1151,
   "steps": 11999
  },
  {

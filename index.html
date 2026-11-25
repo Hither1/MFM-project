@@ -50,8 +50,8 @@
 
     <!-- AUTHORS: edit this block. Add co-authors and affiliations as <span class="author"> items. -->
     <p class="authors">
-      <span class="author"><a href="https://hither1.github.io/">Chloe Su</a><sup>*,1,2</sup></span>
-      <span class="author"><a href="https://ced3-han.github.io/">Jiahan Li</a><sup>*,3</sup></span>
+      <span class="author"><a href="https://hither1.github.io/">Chloe Su</a><sup><!--*,-->1,2</sup></span>
+      <span class="author"><a href="https://ced3-han.github.io/">Jiahan Li</a><sup><!--*,-->3</sup></span>
       <span class="author"><a href="https://zhentingqi.github.io/">Zhenting Qi</a><sup>1</sup></span>
       <span class="author"><a href="https://ccr-cheng.github.io/">Chaoran Cheng</a><sup>4</sup></span>
       <span class="author">Haoyu Chen<sup>1</sup></span>
@@ -59,7 +59,7 @@
       <span class="author"><a href="https://yewr.github.io/">Weirui Ye</a><sup>6</sup></span>
       <span class="author"><a href="https://yilundu.github.io/">Yilun Du</a><sup>1,2</sup></span>
     </p>
-    <p class="affil"><sup>1</sup>Harvard &nbsp; <sup>2</sup>Kempner Institute &nbsp; <sup>3</sup>NYU &nbsp; <sup>4</sup>UIUC &nbsp; <sup>5</sup>NEU &nbsp; <sup>6</sup>MIT<span class="colead"><sup>*</sup>Co-lead</span></p>
+    <p class="affil"><sup>1</sup>Harvard &nbsp; <sup>2</sup>Kempner Institute &nbsp; <sup>3</sup>NYU &nbsp; <sup>4</sup>UIUC &nbsp; <sup>5</sup>NEU &nbsp; <sup>6</sup>MIT<!--<span class="colead"><sup>*</sup>Co-lead</span>--></p>
 
     <p class="actions">
       <a class="btn btn-primary" href="https://arxiv.org/abs/2610.22686">
@@ -450,8 +450,10 @@
       left. Click any box or file to inspect its exact contents at that step, and click again to
       return. The Ender Dragon run is the second life shown above, reaching 16 of 24 milestones
       within 36,000 steps. The Diamond run is a GPT-6-Astra life starting from scratch with raw
-      actions only—no built-in procedures and no reflexes. Along the way, the agent wrote three
-      procedures and one reflex of its own, mining the diamond at step 9,368 of 12,000.
+      actions only—no built-in procedures and no reflexes. Its prompts also carried no
+      [RECALL] block, so anything it took from its past it looked up itself. It wrote two
+      procedures and one reflex of its own, copied a second reflex from an example in its skill
+      files, and mined the diamond at step 8,389 of 12,000.
     </p>
     <details class="dx-fold dx-about">
       <summary>About this replay</summary>
@@ -730,6 +732,42 @@
           frames to guide decisions, and how it writes and refines procedures across lives.
         </p>
       </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3>More baselines on Ender Dragon</h3>
+    <p>
+      We also compare MFM on Ender Dragon with five more memory systems for agents, and with three
+      variants of MFM that each remove one kind of evidence or addressing: the frames replaced by
+      captions written when the episode is stored, no visual observations at all, and no index.
+      Each setting was run with three seeds. MFM averages 16.0 of 24; the best of the others
+      averages 10.0.
+    </p>
+  </div>
+  <!-- TODO(authors): this table does not name the model. Its MFM row (16.0 ± 0.0) differs from the
+       Ender Dragon chart above (15.0 ± 1.0 with GPT-6-Astra, the best there). -->
+  <div class="wrap wide">
+    <div class="charts one">
+      <figure class="chart" data-chart="bars" data-max="24" data-ticks="0 4 8 12 16 20 24" data-unit="milestones of 24">
+        <figcaption class="chart-title"><b>Ender Dragon</b> <span>milestones reached, of 24, three seeds</span></figcaption>
+        <div class="chart-plot"></div>
+        <details class="chart-table" open><summary>Table</summary><div class="table-scroll">
+          <table class="data">
+            <thead><tr><th>Method or variant</th><th class="note">Visual evidence and addressing</th><th>Milestones</th></tr></thead>
+            <tbody>
+              <tr class="ours"><th>MFM</th><td class="note">Lossless PNGs + <code>index.jsonl</code> + linked <code>mine/</code></td><td>16.0 ± 0.0</td></tr>
+              <tr><th>JARVIS-1 / Optimus-1</th><td class="note">Plan keyframes + <code>bge-small-en-v1.5</code> / <code>CLIP ViT-B/32</code> (no editable notes)</td><td>10.0 ± 4.0</td></tr>
+              <tr><th>MemGPT</th><td class="note">Core memory + FIFO text summaries + <code>bge</code></td><td>10.0 ± 0.0</td></tr>
+              <tr><th>MFM: caption-only memory</th><td class="note">60&ndash;150 word GPT-6-Astra captions at write time (no PNGs)</td><td>9.7 ± 0.6</td></tr>
+              <tr><th>MFM: no visual observations</th><td class="note">Structured text state and outcomes only (no PNGs)</td><td>9.7 ± 0.6</td></tr>
+              <tr><th>MFM: flat memory</th><td class="note">Lossless PNGs without <code>index.jsonl</code></td><td>9.3 ± 0.6</td></tr>
+              <tr><th>Generative Agents</th><td class="note">Recency + importance + <code>bge</code> + reflections</td><td>9.0 ± 1.0</td></tr>
+              <tr><th>MrSteve</th><td class="note"><code>CLIP</code> place memory (no outcome cues or notes)</td><td>7.3 ± 1.5</td></tr>
+              <tr><th>Voyager</th><td class="note">Skill library (wrote very few verified skills from raw pixels)</td><td>6.0 ± 1.7</td></tr>
+            </tbody>
+          </table>
+        </div></details>
+      </figure>
     </div>
   </div>
 </section>

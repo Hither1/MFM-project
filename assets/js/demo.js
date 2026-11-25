@@ -1462,8 +1462,9 @@
       '<button type="button" class="dx-link" data-step="' + t.step + '">Go to its first step</button></p>';
 
     html += '<p class="dx-h">What the harness put in front of it</p>' +
-      '<details><summary>the prompt<span class="hint">' + num(t.prompt.length) + ' characters; ' +
-      (D.run.retrieval_block ? 'includes a [RECALL] block' : 'this run had no [RECALL] block, so every retrieval below is the agent’s own act') +
+      '<details><summary>the prompt<span class="hint">' + num(t.prompt.length) + ' characters' +
+      (!D.run.retrieval_block ? '; this run had no [RECALL] block, so every retrieval below is the agent’s own act'
+        : t.prompt.indexOf('[RECALL]') >= 0 ? '; includes a [RECALL] block' : '') +
       '</span></summary><pre>' + esc(t.prompt) + '</pre></details>';
 
     var reads = t.commands;

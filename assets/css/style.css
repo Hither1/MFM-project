@@ -890,6 +890,7 @@ table.data tfoot :is(th, td) { border-top: 1px solid var(--ink); font-weight: 50
 table.data tr.ours td, table.data tr.ours th { background: var(--accent-soft); font-weight: 600; }
 table.data :is(td, th).ours { color: var(--accent-ink); font-weight: 600; }
 table.data td.best { font-weight: 700; color: var(--accent-ink); }
+table.data td.note, table.data th.note { text-align: left; white-space: normal; min-width: 22em; }
 table.data.compact th, table.data.compact td { text-align: left; white-space: normal; vertical-align: top; padding: 8px 12px; font-size: 0.88rem; }
 .table-scroll table.data.compact { min-width: 680px; }
 table.data.skills td { vertical-align: middle; }

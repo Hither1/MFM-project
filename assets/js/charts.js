@@ -2,7 +2,8 @@
 // the page as the chart's table view, so the numbers are edited in one place, the HTML.
 //   bars    rows are groups, columns are series; a cell "m ± s" is a bar and its whisker. A column's
 //           class (s-direct, s-prolong, s-vista, s-ours, s-ours-alt) gives its colour; with a single
-//           column, a row with class "ours" is drawn in MFM's colour and the others in gray.
+//           column, a row with class "ours" is drawn in MFM's colour and the others in gray. A column
+//           whose header has class "note" is text for the table view only and is not drawn.
 //   lives   rows are milestones, columns are lives, a cell the step at which that life earned it;
 //           the tfoot rows "carried" and "end" give each life's carried episodes and last step.
 //   memory  the lives of the table in data-from: milestones by step data-at against episodes carried in.
@@ -124,14 +125,16 @@
   }
   function bars(fig, plot) {
     var table = fig.querySelector('table'), unit = fig.dataset.unit || '';
-    var heads = cells(table.tHead.rows[0]).slice(1);
+    var cols = cells(table.tHead.rows[0]).map(function (th, i) { return th.classList.contains('note') ? -1 : i; })
+      .filter(function (i) { return i > 0; });
+    var heads = cols.map(function (i) { return table.tHead.rows[0].cells[i]; });
     var single = heads.length === 1;
     var series = heads.map(function (th) {
       return { name: th.textContent.trim(), color: seriesColor(th), ours: th.classList.contains('s-ours') };
     });
     var groups = Array.prototype.map.call(table.tBodies[0].rows, function (tr) {
       return { name: tr.cells[0].textContent.trim(), ours: tr.classList.contains('ours'),
-               vals: cells(tr).slice(1).map(parse) };
+               vals: cols.map(function (i) { return parse(tr.cells[i]); }) };
     });
     var hi = 0;
     groups.forEach(function (g) { g.vals.forEach(function (d) { if (d) hi = Math.max(hi, d.v + (d.sd || 0)); }); });
