@@ -133,6 +133,11 @@ code {
   overflow-x: clip;   /* a milestone name shown at the screen's edge stays inside it */
 }
 h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
+.venue {
+  display: inline-block; margin: 0 0 14px; padding: 3px 12px;
+  border: 1px solid var(--on-dark-soft); border-radius: 999px;
+  color: var(--on-dark); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em;
+}
 h1 {
   margin: 0 auto 14px; max-width: 980px; color: #fff;
   font-family: var(--serif); font-weight: 700;
